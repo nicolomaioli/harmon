@@ -32,6 +32,11 @@ pnpm dev
 
 The configured base path is `/harmon/`; open the URL printed by the dev server.
 
+The homepage links to the chord finder at `/harmon/#/chord-finder`. The shared navbar has
+direct tool links on desktop and a navigation sheet on mobile. Both menus and the home
+tool list use `src/app/tool-links.ts`; register new tools there and add their routes in
+`src/app/routes.tsx`.
+
 ## Storybook (local only)
 
 Run `pnpm storybook` and open http://localhost:6006 to explore **Music / Piano Keyboard**.
@@ -51,7 +56,7 @@ and notes outside the displayed range are ignored. Narrow viewports scroll horiz
 
 - `src/app/`: app entry, explicit routes, shared layout.
 - `src/components/ui/`: shadcn components. Add components only when needed.
-- `src/pages/<page-name>/`: page composition, page-specific tests, stories, fixtures, and private components. The chord finder remains a Storybook-only prototype, not a connected app route.
+- `src/pages/<page-name>/`: page composition, page-specific tests, stories, fixtures, and private components. The connected chord finder uses curated C major, A natural minor, and D♭ major examples in `chord-finder.data.ts`, shared with its tests and stories; it is not an exhaustive catalog or discovery engine.
 - `src/components/`: reusable application components. Simple components are single files; components with companion tests or stories use a same-named folder, such as `piano-keyboard/`.
 - `src/lib/`: shared non-UI types and helpers, including music-theory logic, independent of React.
 - `src/test/`: shared test setup; tests live beside the code they test.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+  <title>Harmon</title>
+  <!-- Inter ExtraBold (800), outlined. Colors match the light theme. -->
+  <style>
+    .background { fill: oklch(1 0 0); }
+    .foreground { fill: oklch(0.145 0 0); }
+  </style>
+  <path class="background" d="M0 0h2048v2048H0z" />
+  <path class="foreground" transform="translate(257.68 1769) scale(1 -1)" d="M116.159 0V1490H468.801V905.281H1063.839V1490H1416.481V0H1063.839V617.199H468.801V0Z" />
+</svg>

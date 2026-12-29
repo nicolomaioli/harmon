@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vite-plus/test";
 import { ChordFinder } from "./chord-finder";
-import { scaleExamples } from "./chord-finder.fixtures";
+import { scaleExamples } from "./chord-finder.data";
 
 function setup(props = {}) {
   return render(<ChordFinder examples={scaleExamples} {...props} />);

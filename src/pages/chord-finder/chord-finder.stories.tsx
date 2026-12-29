@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ChordFinder } from "./chord-finder";
-import { scaleExamples } from "./chord-finder.fixtures";
+import { scaleExamples } from "./chord-finder.data";
 
 const meta = {
   title: "Tools/Chord Finder",
@@ -10,10 +10,17 @@ const meta = {
     docs: {
       description: {
         component:
-          "Storybook-only UI prototype with curated C major, A natural minor, and D♭ major fixtures. This is not an exhaustive chord catalog. Choosing a root or scale selects a supported example; the paired control updates accordingly. No app route or discovery engine is connected.",
+          "Chord finder with curated C major, A natural minor, and D♭ major examples. This is not an exhaustive chord catalog. Choosing a root or scale selects a supported example; the paired control updates accordingly.",
       },
     },
   },
+  decorators: [
+    (Story) => (
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     examples: scaleExamples,
     initialScaleId: "c-major",

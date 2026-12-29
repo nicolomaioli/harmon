@@ -1,6 +1,6 @@
 import type { ChordExample, ChordFamily, DegreeExample, ScaleExample } from "@/lib/music-types";
 
-// Curated Storybook examples, not a chord-discovery engine or an exhaustive catalog.
+// Curated examples shared by the page and Storybook, not an exhaustive chord catalog.
 
 function chord(
   symbol: string,
