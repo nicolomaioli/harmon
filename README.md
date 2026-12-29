@@ -1,0 +1,56 @@
+# Harmon
+
+> [!WARNING]
+> This application is a pile of utilitaristic vibe-coded slop. It was built for personal use and open-sourced for convenience.
+
+A personal, front-end-only music-theory workspace.
+
+## Stack
+
+React, TypeScript, Vite+, React Router (Declarative mode with HashRouter), Tailwind CSS, shadcn/ui (Base UI), and Tonal. Oxlint/Oxfmt handle linting/formatting; Vitest and React Testing Library handle unit/component tests.
+
+## Development
+
+Use Node.js 24 LTS and pnpm 12.31.0 (or the Vite+ CLI).
+
+```sh
+pnpm install
+pnpm dev
+```
+
+| Command          | Purpose                              |
+| ---------------- | ------------------------------------ |
+| `pnpm check`     | Formatting, linting, and type checks |
+| `pnpm format`    | Format files                         |
+| `pnpm typecheck` | TypeScript project checks            |
+| `pnpm test`      | Watch unit/component tests           |
+| `pnpm test:run`  | Run tests once                       |
+| `pnpm build`     | Type-check and build into `dist/`    |
+| `pnpm preview`   | Preview the production build         |
+
+The configured base path is `/harmon/`; open the URL printed by the dev server.
+
+## Organization
+
+- `src/app/`: app entry, explicit routes, shared layout.
+- `src/components/ui/`: shadcn components. Add components only when needed.
+- `src/lib/`: shared utilities.
+- `src/test/`: shared test setup; tests live beside the code they test.
+- `src/features/<feature>/page.tsx`: future screens, with feature-specific components/hooks alongside them.
+- `src/theory/`: future pure TypeScript music-theory logic, independent of React.
+
+Feature and theory directories are intentionally not created until they have actual code. Shared musical UI belongs in `src/components/`. The `@/` alias resolves to `src/`.
+
+To add shadcn components:
+
+```sh
+pnpm exec shadcn add <component>
+```
+
+## GitHub Pages
+
+`.github/workflows/deploy.yml` checks, tests, builds, and deploys pushes to `main` (or manual workflow runs). In the repository's **Settings → Pages**, select **GitHub Actions** as the source before deploying.
+
+The configuration assumes the repository name is `harmon`. If it changes, update `base` in `vite.config.ts`. HashRouter keeps direct links and refreshes working without server rewrites.
+
+No backend, persistence, audio playback, or end-to-end tests are configured.
