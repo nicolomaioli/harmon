@@ -1,19 +1,19 @@
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { ChordDegreeRow } from "@/components/chord-degree-row";
 import { ScaleSelector } from "@/components/scale-selector";
-import type { ScaleExample } from "@/lib/music-types";
+import { getCatalogScale, scaleCatalog } from "@/lib/music-catalog";
 
 export interface ChordFinderProps {
-  examples: readonly ScaleExample[];
   initialScaleId?: string;
 }
 
-/** All musical results come from the supplied curated examples. */
-export function ChordFinder({ examples, initialScaleId = "c-major" }: ChordFinderProps) {
+export function ChordFinder({ initialScaleId = "c-major" }: ChordFinderProps) {
   const [scaleId, setScaleId] = useState(initialScaleId);
   const id = useId();
-  const example = examples.find((item) => item.id === scaleId) ?? examples[0];
-  if (!example) return null;
+  const scale = useMemo(
+    () => getCatalogScale(scaleCatalog.find((item) => item.id === scaleId) ?? scaleCatalog[0]),
+    [scaleId],
+  );
 
   return (
     <div className="@container text-foreground">
@@ -24,7 +24,7 @@ export function ChordFinder({ examples, initialScaleId = "c-major" }: ChordFinde
         </p>
       </header>
 
-      <ScaleSelector examples={examples} example={example} onScaleChange={setScaleId} />
+      <ScaleSelector options={scaleCatalog} scale={scale} onScaleChange={setScaleId} />
 
       <section aria-labelledby={`${id}-diatonic`} className="pt-9">
         <div className="mb-6">
@@ -44,15 +44,9 @@ export function ChordFinder({ examples, initialScaleId = "c-major" }: ChordFinde
           <span>Notes</span>
           <span>Keyboard</span>
         </div>
-        <ol key={example.id} aria-label="Diatonic chords">
-          {example.degrees.map((degree) => (
-            <ChordDegreeRow
-              key={degree.triad.root}
-              degree={degree}
-              additionalChords={example.otherChords.filter(
-                (chord) => chord.root === degree.triad.root,
-              )}
-            />
+        <ol key={scale.id} aria-label="Diatonic chords">
+          {scale.degrees.map((degree) => (
+            <ChordDegreeRow key={degree.root} degree={degree} />
           ))}
         </ol>
       </section>

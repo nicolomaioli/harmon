@@ -1,25 +1,24 @@
-export type ChordFamily = "Suspended" | "Sixth" | "Seventh" | "Extended";
-
-export interface ChordExample {
+export interface CatalogChord {
   symbol: string;
   name: string;
   root: string;
   notes: readonly string[];
-  family?: ChordFamily;
 }
 
-export interface DegreeExample {
+export interface ScaleDegree {
+  root: string;
   numeral: string;
-  seventhNumeral: string;
-  triad: ChordExample;
-  seventh: ChordExample;
+  chords: readonly CatalogChord[];
 }
 
-export interface ScaleExample {
+export interface ScaleOption {
   id: string;
   root: string;
   scale: string;
+  type: string;
+}
+
+export interface CatalogScale extends ScaleOption {
   notes: readonly string[];
-  degrees: readonly DegreeExample[];
-  otherChords: readonly ChordExample[];
+  degrees: readonly ScaleDegree[];
 }

@@ -1,10 +1,10 @@
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { displayNote } from "@/lib/display-note";
-import type { ChordExample } from "@/lib/music-types";
+import type { CatalogChord } from "@/lib/music-types";
 
 interface ChordVariantSelectorProps {
   root: string;
-  variants: readonly ChordExample[];
+  variants: readonly CatalogChord[];
   value: string;
   onValueChange: (symbol: string) => void;
 }
@@ -16,21 +16,18 @@ export function ChordVariantSelector({
   onValueChange,
 }: ChordVariantSelectorProps) {
   return (
-    <ToggleGroup
+    <NativeSelect
       aria-label={`${displayNote(root)} chord variants`}
-      value={[value]}
-      onValueChange={(values) => {
-        if (values.length) onValueChange(values[0]);
-      }}
+      value={value}
+      onChange={(event) => onValueChange(event.target.value)}
       size="sm"
-      variant="outline"
-      className="mt-3 max-w-full flex-wrap"
+      className="mt-3 max-w-full"
     >
       {variants.map((chord) => (
-        <ToggleGroupItem key={chord.symbol} value={chord.symbol} aria-label={chord.symbol}>
+        <NativeSelectOption key={chord.symbol} value={chord.symbol}>
           {chord.symbol}
-        </ToggleGroupItem>
+        </NativeSelectOption>
       ))}
-    </ToggleGroup>
+    </NativeSelect>
   );
 }

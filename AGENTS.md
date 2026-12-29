@@ -27,6 +27,7 @@
 ## Testing
 
 - Test meaningful behavior, invariants, and regressions; do not pad tests with assertions that merely repeat static copy, headings, or implementation details such as styling classes.
+- Test application-owned behavior, not third-party correctness. For library-backed features, use a small set of representative cases covering our integration logic and distinct edge cases. Do not enumerate the library’s catalog as individual tests or derive expected results using the same library APIs as the implementation. Exhaustive coverage requires a specific application-owned invariant and explicit justification.
 - Use accessible names to locate and interact with controls, but do not lock down incidental wording unless the exact text is a requirement.
 
 ## UI conventions

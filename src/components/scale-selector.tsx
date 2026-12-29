@@ -1,18 +1,22 @@
 import { useId } from "react";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { displayNote } from "@/lib/display-note";
-import type { ScaleExample } from "@/lib/music-types";
+import type { CatalogScale, ScaleOption } from "@/lib/music-types";
 
 interface ScaleSelectorProps {
-  examples: readonly ScaleExample[];
-  example: ScaleExample;
+  options: readonly ScaleOption[];
+  scale: CatalogScale;
   onScaleChange: (id: string) => void;
 }
 
-export function ScaleSelector({ examples, example, onScaleChange }: ScaleSelectorProps) {
+export function ScaleSelector({
+  options,
+  scale: selectedScale,
+  onScaleChange,
+}: ScaleSelectorProps) {
   const id = useId();
-  const roots = [...new Set(examples.map((item) => item.root))];
-  const scales = [...new Set(examples.map((item) => item.scale))];
+  const roots = [...new Set(options.map((item) => item.root))];
+  const scales = [...new Set(options.map((item) => item.scale))];
 
   return (
     <div className="flex flex-wrap items-end gap-x-6 gap-y-5 border-b pb-8">
@@ -22,12 +26,11 @@ export function ScaleSelector({ examples, example, onScaleChange }: ScaleSelecto
         </label>
         <NativeSelect
           id={`${id}-root`}
-          value={example.root}
+          value={selectedScale.root}
           onChange={(event) => {
-            const next =
-              examples.find(
-                (item) => item.root === event.target.value && item.scale === example.scale,
-              ) ?? examples.find((item) => item.root === event.target.value);
+            const next = options.find(
+              (item) => item.root === event.target.value && item.scale === selectedScale.scale,
+            );
             if (next) onScaleChange(next.id);
           }}
           className="min-w-24"
@@ -45,12 +48,11 @@ export function ScaleSelector({ examples, example, onScaleChange }: ScaleSelecto
         </label>
         <NativeSelect
           id={`${id}-scale`}
-          value={example.scale}
+          value={selectedScale.scale}
           onChange={(event) => {
-            const next =
-              examples.find(
-                (item) => item.scale === event.target.value && item.root === example.root,
-              ) ?? examples.find((item) => item.scale === event.target.value);
+            const next = options.find(
+              (item) => item.scale === event.target.value && item.root === selectedScale.root,
+            );
             if (next) onScaleChange(next.id);
           }}
           className="min-w-40"
@@ -66,7 +68,7 @@ export function ScaleSelector({ examples, example, onScaleChange }: ScaleSelecto
         className="flex basis-full flex-wrap gap-x-4 gap-y-1 text-sm sm:mb-1.5 sm:ml-auto sm:basis-auto"
         aria-label="Scale notes"
       >
-        {example.notes.map((note) => (
+        {selectedScale.notes.map((note) => (
           <span key={note}>{displayNote(note)}</span>
         ))}
       </p>

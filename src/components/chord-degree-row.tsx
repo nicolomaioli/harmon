@@ -1,27 +1,28 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { PianoKeyboard } from "@/components/piano-keyboard/piano-keyboard";
 import { ChordVariantSelector } from "./chord-variant-selector";
 import { getChordVoicing } from "@/lib/chord-voicing";
 import { displayNote } from "@/lib/display-note";
-import type { ChordExample, DegreeExample } from "@/lib/music-types";
+import type { ScaleDegree } from "@/lib/music-types";
 
 interface ChordDegreeRowProps {
-  degree: DegreeExample;
-  additionalChords: readonly ChordExample[];
+  degree: ScaleDegree;
 }
 
-export function ChordDegreeRow({ degree, additionalChords }: ChordDegreeRowProps) {
-  const [selectedSymbol, setSelectedSymbol] = useState(degree.triad.symbol);
-  const variants = [degree.triad, degree.seventh, ...additionalChords].filter(
-    (chord, index, chords) => chords.findIndex((item) => item.symbol === chord.symbol) === index,
-  );
-  const chord = variants.find((item) => item.symbol === selectedSymbol) ?? degree.triad;
+export function ChordDegreeRow({ degree }: ChordDegreeRowProps) {
+  const [selectedSymbol, setSelectedSymbol] = useState(degree.chords[0]?.symbol);
+  const variants = degree.chords;
+  const chord = variants.find((item) => item.symbol === selectedSymbol) ?? variants[0];
+  if (!chord) {
+    return (
+      <li className="flex items-center gap-6 border-b py-5">
+        <span className="w-6 text-sm text-muted-foreground">{degree.numeral}</span>
+        <h3 className="text-lg font-medium">{displayNote(degree.root)}</h3>
+        <p className="text-sm text-muted-foreground">No matching chords in the catalog.</p>
+      </li>
+    );
+  }
   const voicing = getChordVoicing(chord.notes);
-  // Reserve the same space for every variant, with at least a two-octave capacity.
-  const octaveCapacity = Math.max(
-    2,
-    ...variants.map((variant) => getChordVoicing(variant.notes).octaves),
-  );
 
   return (
     <li className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-3 border-b py-5 @sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)] @sm:gap-x-6 @min-[52rem]:grid-cols-[3rem_minmax(0,1.5fr)_minmax(0,1fr)_20rem]">
@@ -32,7 +33,7 @@ export function ChordDegreeRow({ degree, additionalChords }: ChordDegreeRowProps
         <h3 className="text-lg font-medium tracking-tight">{chord.symbol}</h3>
         <p className="text-xs text-muted-foreground">{chord.name}</p>
         <ChordVariantSelector
-          root={degree.triad.root}
+          root={degree.root}
           variants={variants}
           value={chord.symbol}
           onValueChange={setSelectedSymbol}
@@ -47,15 +48,7 @@ export function ChordDegreeRow({ degree, additionalChords }: ChordDegreeRowProps
         ))}
       </p>
       <div className="col-span-2 @sm:col-span-3 @sm:col-start-1 @min-[52rem]:col-span-1 @min-[52rem]:col-start-auto">
-        <div
-          className="aspect-(--keyboard-aspect) w-full max-w-80"
-          style={{ "--keyboard-aspect": `${octaveCapacity * 7 * 44} / 205` } as CSSProperties}
-        >
-          <PianoKeyboard
-            {...voicing}
-            className="h-full py-0 [&_svg]:h-full [&_svg]:max-h-none [&_svg]:w-auto [&_svg]:min-w-0"
-          />
-        </div>
+        <PianoKeyboard {...voicing} className="py-0 [&_svg]:h-24" />
       </div>
     </li>
   );

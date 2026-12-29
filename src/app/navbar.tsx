@@ -38,7 +38,13 @@ export function Navbar() {
         </nav>
         <div className="col-start-3 flex items-center justify-end gap-2">
           <Button
-            render={<a href="https://github.com/nicolomaioli/harmon" />}
+            render={
+              <a
+                href="https://github.com/nicolomaioli/harmon"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
             nativeButton={false}
             role="link"
             variant="ghost"

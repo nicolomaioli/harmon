@@ -93,13 +93,19 @@ describe("PianoKeyboard", () => {
     expect(screen.getByRole("img")).toHaveAccessibleName(/No highlighted notes/);
   });
 
-  it("keeps the minimum width proportional to the octave count", () => {
-    const { rerender } = render(<PianoKeyboard octaves={1} />);
-    expect(screen.getByRole("img").style.getPropertyValue("--keyboard-min-width")).toBe("196px");
+  it("extends the drawing horizontally without changing existing key geometry", () => {
+    const { container, rerender } = render(<PianoKeyboard octaves={1} />);
+    expect(screen.getByRole("img")).toHaveAttribute("viewBox", "0 0 308 205");
+    const keyGeometry = () =>
+      ["C4", "C#4"].map((note) => {
+        const key = container.querySelector(`[data-note="${note}"]`)!;
+        return ["x", "y", "width", "height"].map((attribute) => key.getAttribute(attribute));
+      });
+    const originalGeometry = keyGeometry();
 
-    rerender(<PianoKeyboard octaves={7} />);
-    expect(screen.getByRole("img").style.getPropertyValue("--keyboard-min-width")).toBe("1372px");
-    expect(screen.getByRole("img")).toHaveAttribute("viewBox", "0 0 2156 205");
+    rerender(<PianoKeyboard octaves={2} />);
+    expect(screen.getByRole("img")).toHaveAttribute("viewBox", "0 0 616 205");
+    expect(keyGeometry()).toEqual(originalGeometry);
   });
 
   it("merges caller classes on the scrolling wrapper", () => {

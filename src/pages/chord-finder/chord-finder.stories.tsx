@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ChordFinder } from "./chord-finder";
-import { scaleExamples } from "./chord-finder.data";
 
 const meta = {
   title: "Tools/Chord Finder",
@@ -10,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Chord finder with curated C major, A natural minor, and D♭ major examples. This is not an exhaustive chord catalog. Choosing a root or scale selects a supported example; the paired control updates accordingly.",
+          "Tonal-backed scale and chord catalog. Major, Minor, and the seven modes appear first, followed by the remaining scales alphabetically. Root and scale selections are independent.",
       },
     },
   },
@@ -22,11 +21,9 @@ const meta = {
     ),
   ],
   args: {
-    examples: scaleExamples,
     initialScaleId: "c-major",
   },
   argTypes: {
-    examples: { control: false },
     initialScaleId: { control: false },
   },
 } satisfies Meta<typeof ChordFinder>;
@@ -37,16 +34,25 @@ type Story = StoryObj<typeof meta>;
 export const Major: Story = {};
 export const SelectedSeventh: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Cmaj7" }));
+    await userEvent.selectOptions(
+      canvas.getByRole("combobox", { name: "C chord variants" }),
+      "Cmaj7",
+    );
   },
 };
 export const SelectedExtension: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Cmaj9" }));
+    await userEvent.selectOptions(
+      canvas.getByRole("combobox", { name: "C chord variants" }),
+      "Cmaj9",
+    );
   },
 };
 export const NaturalMinor: Story = { args: { initialScaleId: "a-minor" } };
 export const FlatKey: Story = { args: { initialScaleId: "db-major" } };
+export const Dorian: Story = { args: { initialScaleId: "d-dorian" } };
+export const Pentatonic: Story = { args: { initialScaleId: "c-major pentatonic" } };
+export const Chromatic: Story = { args: { initialScaleId: "c-chromatic" } };
 export const Mobile: Story = {
   decorators: [
     (Story) => (
