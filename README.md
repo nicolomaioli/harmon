@@ -32,6 +32,11 @@ pnpm dev
 
 The configured base path is `/harmon/`; open the URL printed by the dev server.
 
+The homepage links to the chord finder at `/harmon/#/chord-finder`. The shared navbar has
+direct tool links on desktop and a navigation sheet on mobile. Both menus and the home
+tool list use `src/app/tool-links.ts`; register new tools there and add their routes in
+`src/app/routes.tsx`.
+
 ## Storybook (local only)
 
 Run `pnpm storybook` and open http://localhost:6006 to explore **Music / Piano Keyboard**.
@@ -42,7 +47,7 @@ Storybook is development-only: it is not imported by the app, has no build/deplo
 and is never included in the GitHub Pages workflow or its `dist/` artifact. Any manually
 built `storybook-static/` directory is ignored by Git. Telemetry is disabled.
 
-`PianoKeyboard` lives in `src/components/piano-keyboard.tsx`. Use `octaves` and `startOctave`
+`PianoKeyboard` lives in `src/components/piano-keyboard/piano-keyboard.tsx`. Use `octaves` and `startOctave`
 to choose the range, and `highlightedNotes` for either repeating pitch classes (`["C", "E", "G"]`)
 or exact notes (`["C3", "G3", "E4"]`). Both sharps and flats are accepted. Invalid note names
 and notes outside the displayed range are ignored. Narrow viewports scroll horizontally.
@@ -51,12 +56,12 @@ and notes outside the displayed range are ignored. Narrow viewports scroll horiz
 
 - `src/app/`: app entry, explicit routes, shared layout.
 - `src/components/ui/`: shadcn components. Add components only when needed.
-- `src/lib/`: shared utilities.
+- `src/pages/<page-name>/`: page composition, page-specific tests, stories, fixtures, and private components. The connected chord finder uses curated C major, A natural minor, and D♭ major examples in `chord-finder.data.ts`, shared with its tests and stories; it is not an exhaustive catalog or discovery engine.
+- `src/components/`: reusable application components. Simple components are single files; components with companion tests or stories use a same-named folder, such as `piano-keyboard/`.
+- `src/lib/`: shared non-UI types and helpers, including music-theory logic, independent of React.
 - `src/test/`: shared test setup; tests live beside the code they test.
-- `src/features/<feature>/page.tsx`: future screens, with feature-specific components/hooks alongside them.
-- `src/theory/`: future pure TypeScript music-theory logic, independent of React.
 
-Feature and theory directories are intentionally not created until they have actual code. Shared musical UI belongs in `src/components/`. The `@/` alias resolves to `src/`.
+Shared components do not depend on pages or fixtures. See [AGENTS.md](./AGENTS.md) for the source organisation conventions. The `@/` alias resolves to `src/`.
 
 To add shadcn components:
 

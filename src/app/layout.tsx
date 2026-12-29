@@ -1,14 +1,11 @@
-import { Link, Outlet } from "react-router";
+import { Outlet } from "react-router";
+import { Navbar } from "./navbar";
 
 export function Layout() {
   return (
-    <div className="mx-auto min-h-svh max-w-4xl px-6 py-8">
-      <header className="mb-12 border-b pb-4">
-        <Link to="/" className="text-lg font-semibold">
-          Harmon
-        </Link>
-      </header>
-      <main>
+    <div className="min-h-svh">
+      <Navbar />
+      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
         <Outlet />
       </main>
     </div>

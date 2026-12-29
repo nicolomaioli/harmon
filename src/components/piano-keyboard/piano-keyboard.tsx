@@ -1,4 +1,4 @@
-import { Fragment, useId, type CSSProperties } from "react";
+import { Fragment, useId } from "react";
 import { Note } from "tonal";
 import { cn } from "@/lib/utils";
 
@@ -61,8 +61,7 @@ export function PianoKeyboard({
         role="img"
         aria-labelledby={`${id}-title ${id}-description`}
         viewBox={`0 0 ${width} ${KEY_TOP + WHITE_HEIGHT + 1}`}
-        className="block max-h-65 w-full min-w-(--keyboard-min-width)"
-        style={{ "--keyboard-min-width": `${octaves * 7 * 28}px` } as CSSProperties}
+        className="block h-65 w-auto max-w-none"
       >
         <title id={`${id}-title`}>{`${octaves}-octave piano keyboard`}</title>
         <desc id={`${id}-description`}>
