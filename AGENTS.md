@@ -20,6 +20,15 @@
 - Put shared non-UI types and helpers in `src/lib/`, using descriptive filenames. Reusable components must not depend on page modules or fixture files; extract shared types and helpers before sharing components across pages.
 - Keep fixtures with the tests, stories, or page that owns them, and colocate tests and stories with their subject.
 
+## Documentation
+
+- Add or update documentation only when warranted: setup, workflows, constraints, or non-obvious decisions that readers need to understand. Do not document self-explanatory UI controls or narrate every feature change in the README.
+
+## Testing
+
+- Test meaningful behavior, invariants, and regressions; do not pad tests with assertions that merely repeat static copy, headings, or implementation details such as styling classes.
+- Use accessible names to locate and interact with controls, but do not lock down incidental wording unless the exact text is a requirement.
+
 ## UI conventions
 
 - Use Tailwind utility classes for styling, including SVG fills and strokes. SVG geometry attributes are allowed; inline styles are limited to CSS custom properties for runtime-calculated dimensions, consumed by static Tailwind utilities.
