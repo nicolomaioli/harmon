@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChordFinderPreview } from "./chord-finder-preview";
+import { ChordFinder } from "./chord-finder";
 import { scaleExamples } from "./chord-finder.fixtures";
 
 const meta = {
   title: "Tools/Chord Finder",
-  component: ChordFinderPreview,
+  component: ChordFinder,
   parameters: {
     layout: "fullscreen",
     docs: {
@@ -17,26 +17,29 @@ const meta = {
   args: {
     examples: scaleExamples,
     initialScaleId: "c-major",
-    initialSevenths: false,
-    initialFamily: "All",
   },
   argTypes: {
     examples: { control: false },
     initialScaleId: { control: false },
-    initialSevenths: { control: false },
-    initialFamily: { control: false },
   },
-} satisfies Meta<typeof ChordFinderPreview>;
+} satisfies Meta<typeof ChordFinder>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Major: Story = {};
-export const SeventhChords: Story = { args: { initialSevenths: true } };
+export const SelectedSeventh: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Cmaj7" }));
+  },
+};
+export const SelectedExtension: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Cmaj9" }));
+  },
+};
 export const NaturalMinor: Story = { args: { initialScaleId: "a-minor" } };
 export const FlatKey: Story = { args: { initialScaleId: "db-major" } };
-export const Filtered: Story = { args: { initialFamily: "Suspended" } };
-export const NoMatches: Story = { args: { initialSevenths: true, initialFamily: "Seventh" } };
 export const Mobile: Story = {
   decorators: [
     (Story) => (

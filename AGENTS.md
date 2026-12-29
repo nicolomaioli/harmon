@@ -1,5 +1,25 @@
 # Project conventions
 
+## Command execution
+
+- Background processes are welcome for development and verification, but stop any you start before handing the task back to the user. Don’t leave preview servers running for the user to clean up.
+
+## Source organisation
+
+- Keep route-level page composition in `src/pages/<page-name>/`, with page-specific tests, stories, fixtures, and private components colocated there. Keep the app shell and routing in `src/app/`.
+- Put reusable application components directly in `src/components/`. Reserve `src/components/ui/` for shadcn UI primitives.
+- Use a single file for a simple component, for example `src/components/scale-selector.tsx`. When a component has companion files such as tests or stories, group them in a same-named folder, for example:
+  ```text
+  src/components/piano-keyboard/
+    piano-keyboard.tsx
+    piano-keyboard.test.tsx
+    piano-keyboard.stories.tsx
+  ```
+- Keep explicit, kebab-case filenames inside component folders; do not add barrel files solely to hide the folder structure.
+- Do not add broad category folders such as `music/`: this is a music application, so that category does not meaningfully distinguish responsibilities. Add grouping only when a concrete organisational need emerges.
+- Put shared non-UI types and helpers in `src/lib/`, using descriptive filenames. Reusable components must not depend on page modules or fixture files; extract shared types and helpers before sharing components across pages.
+- Keep fixtures with the tests, stories, or page that owns them, and colocate tests and stories with their subject.
+
 ## UI conventions
 
 - Use Tailwind utility classes for styling, including SVG fills and strokes. SVG geometry attributes are allowed; inline styles are limited to CSS custom properties for runtime-calculated dimensions, consumed by static Tailwind utilities.

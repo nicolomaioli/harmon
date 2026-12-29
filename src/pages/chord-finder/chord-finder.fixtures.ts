@@ -1,29 +1,6 @@
+import type { ChordExample, ChordFamily, DegreeExample, ScaleExample } from "@/lib/music-types";
+
 // Curated Storybook examples, not a chord-discovery engine or an exhaustive catalog.
-export type ChordFamily = "Suspended" | "Sixth" | "Seventh" | "Extended";
-
-export interface ChordExample {
-  symbol: string;
-  name: string;
-  root: string;
-  notes: readonly string[];
-  family?: ChordFamily;
-}
-
-export interface DegreeExample {
-  numeral: string;
-  seventhNumeral: string;
-  triad: ChordExample;
-  seventh: ChordExample;
-}
-
-export interface ScaleExample {
-  id: string;
-  root: string;
-  scale: string;
-  notes: readonly string[];
-  degrees: readonly DegreeExample[];
-  otherChords: readonly ChordExample[];
-}
 
 function chord(
   symbol: string,
@@ -198,7 +175,3 @@ export const scaleExamples: readonly ScaleExample[] = [
     ],
   },
 ];
-
-export function displayNote(note: string) {
-  return note.replaceAll("#", "♯").replaceAll("b", "♭");
-}
