@@ -1,7 +1,6 @@
-import { useId } from "react";
+import { Fragment, useId, type CSSProperties } from "react";
 import { Note } from "tonal";
 import { cn } from "@/lib/utils";
-import "./piano-keyboard.css";
 
 export interface PianoKeyboardProps {
   /** C-based starting octave, using scientific pitch notation (middle C is C4). */
@@ -57,12 +56,13 @@ export function PianoKeyboard({
   const width = octaves * 7 * WHITE_WIDTH;
 
   return (
-    <div className={cn("piano-keyboard", className)}>
+    <div className={cn("w-full overflow-x-auto pt-0.5 pb-2", className)}>
       <svg
         role="img"
         aria-labelledby={`${id}-title ${id}-description`}
         viewBox={`0 0 ${width} ${KEY_TOP + WHITE_HEIGHT + 1}`}
-        style={{ minWidth: octaves * 7 * 28 }}
+        className="block max-h-65 w-full min-w-(--keyboard-min-width)"
+        style={{ "--keyboard-min-width": `${octaves * 7 * 28}px` } as CSSProperties}
       >
         <title id={`${id}-title`}>{`${octaves}-octave piano keyboard`}</title>
         <desc id={`${id}-description`}>
@@ -74,7 +74,7 @@ export function PianoKeyboard({
           {Array.from({ length: octaves }, (_, octave) => (
             <line
               key={octave}
-              className="piano-keyboard__octave-marker"
+              className="stroke-muted-foreground/50 stroke-1 [vector-effect:non-scaling-stroke]"
               x1={octave * 7 * WHITE_WIDTH + 0.5}
               x2={octave * 7 * WHITE_WIDTH + 0.5}
               y1={3}
@@ -85,17 +85,36 @@ export function PianoKeyboard({
             keys
               .filter((key) => key.black === black)
               .map((key) => (
-                <rect
-                  key={key.note}
-                  data-note={key.note}
-                  data-highlighted={key.highlighted}
-                  className={`piano-keyboard__key piano-keyboard__key--${black ? "black" : "white"}`}
-                  x={key.x + 0.5}
-                  y={KEY_TOP + 0.5}
-                  width={(black ? BLACK_WIDTH : WHITE_WIDTH) - 1}
-                  height={black ? BLACK_HEIGHT : WHITE_HEIGHT}
-                  rx={black ? 3 : 2}
-                />
+                <Fragment key={key.note}>
+                  {black && key.highlighted && (
+                    <rect
+                      className="fill-background"
+                      x={key.x + 0.5}
+                      y={KEY_TOP + 0.5}
+                      width={BLACK_WIDTH - 1}
+                      height={BLACK_HEIGHT}
+                      rx={3}
+                    />
+                  )}
+                  <rect
+                    data-note={key.note}
+                    data-highlighted={key.highlighted}
+                    data-key-type={black ? "accidental" : "natural"}
+                    className={cn(
+                      "stroke-1 [vector-effect:non-scaling-stroke]",
+                      key.highlighted
+                        ? "fill-primary/75 stroke-primary"
+                        : black
+                          ? "fill-foreground stroke-foreground dark:fill-background dark:stroke-background"
+                          : "fill-background stroke-muted-foreground dark:fill-foreground",
+                    )}
+                    x={key.x + 0.5}
+                    y={KEY_TOP + 0.5}
+                    width={(black ? BLACK_WIDTH : WHITE_WIDTH) - 1}
+                    height={black ? BLACK_HEIGHT : WHITE_HEIGHT}
+                    rx={black ? 3 : 2}
+                  />
+                </Fragment>
               )),
           )}
         </g>

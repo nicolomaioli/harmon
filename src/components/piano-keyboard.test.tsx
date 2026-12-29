@@ -11,10 +11,46 @@ function highlighted(container: HTMLElement) {
 describe("PianoKeyboard", () => {
   it("renders seven white and five black keys per octave, with no visible labels", () => {
     const { container } = render(<PianoKeyboard octaves={2} />);
-    expect(container.querySelectorAll(".piano-keyboard__key--white")).toHaveLength(14);
-    expect(container.querySelectorAll(".piano-keyboard__key--black")).toHaveLength(10);
+    expect(container.querySelectorAll('[data-key-type="natural"]')).toHaveLength(14);
+    expect(container.querySelectorAll('[data-key-type="accidental"]')).toHaveLength(10);
     expect(container.querySelectorAll("text")).toHaveLength(0);
     expect(highlighted(container)).toEqual([]);
+  });
+
+  it("uses a translucent primary fill and opaque primary border for highlighted keys", () => {
+    const { container } = render(<PianoKeyboard highlightedNotes={["C4", "C#4"]} />);
+
+    for (const note of ["C4", "C#4"]) {
+      const key = container.querySelector(`[data-note="${note}"]`)!;
+      expect(key).toHaveClass("fill-primary/75", "stroke-primary");
+      expect(key).not.toHaveClass("fill-muted-foreground", "stroke-ring");
+    }
+
+    for (const note of ["D4", "D#4"]) {
+      const key = container.querySelector(`[data-note="${note}"]`)!;
+      expect(key).not.toHaveClass("fill-primary/75", "stroke-primary");
+    }
+  });
+
+  it("masks underlying white keys only beneath highlighted black keys", () => {
+    const { container, rerender } = render(
+      <PianoKeyboard highlightedNotes={["C4", "C#4", "F#4"]} />,
+    );
+    const backdrops = container.querySelectorAll("rect:not([data-note])");
+    expect(backdrops).toHaveLength(2);
+
+    for (const backdrop of backdrops) {
+      const key = backdrop.nextElementSibling!;
+      expect(backdrop).toHaveClass("fill-background");
+      expect(key).toHaveAttribute("data-key-type", "accidental");
+      expect(key).toHaveAttribute("data-highlighted", "true");
+      for (const attribute of ["x", "y", "width", "height", "rx"]) {
+        expect(backdrop.getAttribute(attribute)).toBe(key.getAttribute(attribute));
+      }
+    }
+
+    rerender(<PianoKeyboard highlightedNotes={["C4"]} />);
+    expect(container.querySelectorAll("rect:not([data-note])")).toHaveLength(0);
   });
 
   it("repeats pitch classes across octaves and handles enharmonic flats", () => {
@@ -55,6 +91,21 @@ describe("PianoKeyboard", () => {
   it("describes an unhighlighted keyboard accessibly", () => {
     render(<PianoKeyboard />);
     expect(screen.getByRole("img")).toHaveAccessibleName(/No highlighted notes/);
+  });
+
+  it("keeps the minimum width proportional to the octave count", () => {
+    const { rerender } = render(<PianoKeyboard octaves={1} />);
+    expect(screen.getByRole("img").style.getPropertyValue("--keyboard-min-width")).toBe("196px");
+
+    rerender(<PianoKeyboard octaves={7} />);
+    expect(screen.getByRole("img").style.getPropertyValue("--keyboard-min-width")).toBe("1372px");
+    expect(screen.getByRole("img")).toHaveAttribute("viewBox", "0 0 2156 205");
+  });
+
+  it("merges caller classes on the scrolling wrapper", () => {
+    const { container } = render(<PianoKeyboard className="max-w-xl pb-4" />);
+    expect(container.firstElementChild).toHaveClass("overflow-x-auto", "max-w-xl", "pb-4");
+    expect(container.firstElementChild).not.toHaveClass("pb-2");
   });
 
   it("rejects invalid octave ranges", () => {

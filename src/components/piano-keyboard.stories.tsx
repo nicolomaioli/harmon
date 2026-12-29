@@ -20,7 +20,8 @@ const meta = {
           </p>
           <h1 className="text-2xl font-semibold tracking-tight">Piano keyboard</h1>
           <p className="text-sm text-muted-foreground">
-            Highlighted notes in teal. Lines above each C’s left edge mark octave boundaries.
+            Highlighted notes use the theme’s primary colour with a translucent fill and an opaque
+            border. Lines above each C’s left edge mark octave boundaries.
           </p>
         </div>
         <Story />
