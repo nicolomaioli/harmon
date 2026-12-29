@@ -30,6 +30,21 @@ pnpm dev
 
 The configured base path is `/harmon/`; open the URL printed by the dev server.
 
+## Storybook (local only)
+
+Run `pnpm storybook` and open http://localhost:6006 to explore **Music / Piano Keyboard**.
+Stories cover scales, chords, exact voicings, sharps/flats, multiple octaves, and dark mode.
+The keyboard has no visible note labels; a subtle line extends above the left edge of every C key.
+
+Storybook is development-only: it is not imported by the app, has no build/deploy script,
+and is never included in the GitHub Pages workflow or its `dist/` artifact. Any manually
+built `storybook-static/` directory is ignored by Git. Telemetry is disabled.
+
+`PianoKeyboard` lives in `src/components/piano-keyboard.tsx`. Use `octaves` and `startOctave`
+to choose the range, and `highlightedNotes` for either repeating pitch classes (`["C", "E", "G"]`)
+or exact notes (`["C3", "G3", "E4"]`). Both sharps and flats are accepted. Invalid note names
+and notes outside the displayed range are ignored. Narrow viewports scroll horizontally.
+
 ## Organization
 
 - `src/app/`: app entry, explicit routes, shared layout.
