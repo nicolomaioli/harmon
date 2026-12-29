@@ -11,6 +11,8 @@ React, TypeScript, Vite+, React Router (Declarative mode with HashRouter), Tailw
 
 ## Development
 
+Follow [AGENTS.md](./AGENTS.md) for project conventions, including UI styling and component reuse.
+
 Use Node.js 24 LTS and pnpm 12.31.0 (or the Vite+ CLI).
 
 ```sh
